@@ -123,4 +123,6 @@ dependencies {
     implementation libs.xz
     implementation libs.commons.compress
     implementation libs.androidx.lifecycle.process
+    // 光标可见性回归测试（upstream 2819cb5 引入 CursorVisibilityTest）
+    testImplementation 'junit:junit:4.13.2'
 }
