@@ -1,10 +1,10 @@
 # GameShell 启动图标（当前构建版）
 
-> **迁移说明（2026-11-05）**：本索引原存于仓库外 `C:\Users\Doro\APP\repository\_app-icons\GameShell\`，现已迁入仓库 `docs/icon/`。
+> **迁移说明（2026-11-05）**：本索引原存于仓库外 `<本机目录>/…/_app-icons/GameShell/`，现已迁入仓库 `docs/icon/`。
 > 迁移时经 `git hash-object` 复验，6 个图标文件与仓库内正式位置字节一致，仓库外的冗余副本已删除。下表「导出文件」一列仅为历史快照命名记录，磁盘上已无对应文件。
 
-- 仓库：`C:\Users\Doro\APP\repository\GameShell`
-- 索引位置：`C:\Users\Doro\APP\repository\GameShell\docs\icon\export-snapshot-index.md`
+- 仓库：`<仓库根>`
+- 索引位置：`<仓库根>/docs/icon/export-snapshot-index.md`
 - 当前 HEAD：`34ed0dbd`（2026-11-02，`docs(governance): 登记 GameShell 改名的 app_name 同步`）
 - 仓库改名提交：`b78ce0a8`（2026-11-02，`chore(repo): 仓库改名 GalgameShell → GameShell 并同步内部引用`）
 - 图标来源：**工作区未提交快照**（G34O 定稿，文件时间 2026-11-01）；这 6 个图标文件不在上述提交内
@@ -37,4 +37,4 @@
 ## 校验
 
 - 6/6 文件与当前工作区源文件内容一致（重新复制后按字节校验；XML 因仓库改名注释由 `GalgameShell` 改为 `GameShell`，体积比旧快照各少 3 B）。
-- 本目录无任何历史版本文件，无旧仓名文件；仅有 6 个图标 + 本 `index.md`。
+- 本目录无任何历史版本文件，无旧仓名文件；6 个源图标位于 `app/src/main/res/…`，本目录仅存 512 预览 PNG + 索引。

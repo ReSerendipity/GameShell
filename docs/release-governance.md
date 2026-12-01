@@ -43,7 +43,7 @@
 |---|---|---|---|
 | 源码 Release（GitHub 自动 Source code zip/tar.gz）+ `sbom.cdx.json`（CycloneDX，syft 生成） | **远端**（`ubuntu-latest`） | 不可变 semver tag `vX.Y.Z`；**禁 floating `latest`** | `SHA256SUMS.txt`（覆盖上传资产 `sbom.cdx.json`） |
 
-- **本仓不构建 APK**：按设计，本 fork 不含 wine/box64 运行时 `.tzst` 与 `jniLibs` 大二进制，完整 APK 需本地按 README 补齐二进制后构建（见 `ci.yml` 头注）。APK 作为发布产物属后续事项：待定（负责人：仓库所有者；触发条件：补齐大二进制分发方案后，将远端 APK 构建与挂载补入本表）。
+- **本仓不构建 APK**：本 fork 只随源码分发部分运行时（已跟踪 7 个二进制，其余 wine/box64 `.tzst` 与 jniLibs 需本地按 README 补齐），完整 APK 在补齐后本地构建（见 `ci.yml` 头注）。APK 作为发布产物属后续事项：待定（负责人：仓库所有者；触发条件：补齐大二进制分发方案后，将远端 APK 构建与挂载补入本表）。
 - **不使用容器镜像**：无 ghcr 推送、无 `docker/build-push-action`；§10.3/§10.4 的镜像 tag 小写化、Trivy `CRITICAL,HIGH` 阻断、`provenance/sbom` 镜像条款本仓暂不适用。
 - **SBOM**：`sbom` 作业用 syft 生成 CycloneDX JSON（排除 `.git`），随 Release 挂载。
 - **不使用 GPG 分离签名**（2026-10-18 裁决）：本仓历史上从无 `gpg-signed-release.yml`，符合裁决。

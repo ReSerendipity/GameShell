@@ -1,7 +1,7 @@
 # 架构 — GameShell
 
 > 治理定位：`delivery=tool`、`lifecycle=active`（`governance/desired-state.json`）。
-> 本文按 2026-11-03 的实际目录结构生成；数据流与边界须由维护者在实现变更时同步复核。
+> 本文按 2026-11-28 的实际目录结构复核；文件数按 Git 跟踪口径（不含未提交的新增工具与文档）。数据流与边界须由维护者在实现变更时同步复核。
 
 ## 1. 定位
 
@@ -10,20 +10,20 @@
 ## 2. 组件与依赖方向
 
 ```text
-应用层：app/ (2502)
-工具层：tools/ (16)、scripts/ (4)
-支撑层：docs/ (22)、.github/ (6)
-其他层：ci/ (140)、gradle/ (3)
-根级层：根级文件 (16)
+应用层：app/ (2514)
+工具层：tools/ (20)、scripts/ (4)
+支撑层：docs/ (24)、.github/ (7)
+其他层：ci/ (144)、gradle/ (3)
+根级层：根级文件 (20)
 ```
 
 | 组件 | 目录 | 文件数 | 代表文件 |
 |---|---|---|---|
-| `app` | `app/` | 2502 | `app/.gitignore`, `app/build.gradle`, `app/proguard-rules.pro` |
-| `ci` | `ci/` | 140 | `ci/README.md`, `ci/check-dco.sh`, `ci/check-hotspot-sync.sh` |
-| `docs` | `docs/` | 22 | `docs/ARCHITECTURE-REVIEW.md`, `docs/CONTRIBUTING.md`, `docs/UPSTREAM-PR-CHECKLIST.md` |
-| 根级文件 | `/` | 16 | `.editorconfig`, `.gitattributes`, `.gitignore` |
-| `tools` | `tools/` | 16 | `tools/box64/box64-galgameshell.patch`, `tools/box64/build_box64_android.sh`, `tools/box64/linkshim_glibc_atexit.c` |
+| `app` | `app/` | 2514 | `app/.gitignore`, `app/build.gradle`, `app/proguard-rules.pro` |
+| `ci` | `ci/` | 144 | `ci/README.md`, `ci/check-dco.sh`, `ci/check-hotspot-sync.sh` |
+| `docs` | `docs/` | 26 | `docs/engine-compatibility.md`, `docs/gameshell-review-2026-11-28.md`, `docs/CONTRIBUTING.md` |
+| 根级文件 | `/` | 20 | `.editorconfig`, `.gitattributes`, `.gitignore` |
+| `tools` | `tools/` | 22 | `tools/run_compat_matrix.sh`, `tools/compat-matrix/CompatibilityMatrix.java`, `tools/run_detect_test.sh` |
 | `scripts` | `scripts/` | 4 | `scripts/check_licenses.py`, `scripts/galgame-fix-prefix.sh`, `scripts/gen_galgame_stubs.py` |
 | `gradle` | `gradle/` | 3 | `gradle/libs.versions.toml`, `gradle/wrapper/gradle-wrapper.jar`, `gradle/wrapper/gradle-wrapper.properties` |
 

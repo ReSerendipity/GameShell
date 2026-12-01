@@ -322,8 +322,10 @@
 - 本版 Release 说明由 GitHub `--generate-notes` 自动生成，未包含人工维护条目；完整提交对比见
   [v11.2 对比 main](https://github.com/ReSerendipity/GameShell/compare/v11.2...main)。
 
-[Unreleased]: https://github.com/ReSerendipity/GameShell/compare/v11.5...HEAD
+[Unreleased]: https://github.com/ReSerendipity/GameShell/compare/v11.6...HEAD
 [11.5]: https://github.com/ReSerendipity/GameShell/releases/tag/v11.5
 [11.4]: https://github.com/ReSerendipity/GameShell/releases/tag/v11.4
 [11.3]: https://github.com/ReSerendipity/GameShell/releases/tag/v11.3
 [11.2]: https://github.com/ReSerendipity/GameShell/releases/tag/v11.2
+
+> 注：tag `v11.5.1` 为历史特例——它落在 `versionName` 仍为 `11.5` 的提交上（见 `.github/workflows/release.yml` 校验注释）；故上方 `[Unreleased]` 比较自 `v11.6` 起算。

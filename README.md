@@ -23,7 +23,7 @@ A standalone Android player for Windows games: import a folder, auto-detect the 
 
 ### 项目简介
 
-**GameShell** 是独立的 Windows 游戏安卓运行器，内嵌 [`brunodev85/winlator-app`](https://github.com/brunodev85/winlator-app)（LGPL-2.1）作为 Windows 模拟层**源码组件**——集成与修改标注方式同内嵌的 Kirikiroid2 / Ren'Py，见 [`NOTICE`](NOTICE)。它在 APK 内同时内嵌 Ren'Py 与 Kirikiri2 原生运行时，导入游戏文件夹后自动识别引擎（当前覆盖 19 种引擎指纹），在「内嵌原生引擎 / 外部原生播放器（可选）/ Winlator 模拟」之间智能路由，无需手工配置 Wine 容器。
+**GameShell** 是独立的 Windows 游戏安卓运行器，内嵌 [`brunodev85/winlator-app`](https://github.com/brunodev85/winlator-app)（LGPL-2.1）作为 Windows 模拟层**源码组件**——集成与修改标注方式同内嵌的 Kirikiroid2 / Ren'Py，见 [`NOTICE`](NOTICE)。它在 APK 内同时内嵌 Ren'Py 与 Kirikiri2 原生运行时，导入游戏文件夹后自动识别引擎（当前覆盖 18 种引擎指纹 + UNKNOWN 兜底），在「内嵌原生引擎 / 外部原生播放器（可选）/ Winlator 模拟」之间智能路由，无需手工配置 Wine 容器。
 
 > 治理规范：[ReSerendipity/.github/governance](https://github.com/ReSerendipity/.github/tree/main/governance)
 
@@ -31,8 +31,8 @@ A standalone Android player for Windows games: import a folder, auto-detect the 
 
 - **导入即玩**：选定游戏目录后自动创建专属容器、复制游戏文件、注入运行环境，导入完成即从封面墙启动。
 - **内嵌原生引擎**：APK 内嵌 Ren'Py 8.5.3（`librenpython.so`，Python 3.12.8）与 Kirikiri2 / Kirikiroid2（`libgame.so`），识别到对应引擎的游戏由进程内直启渲染。
-- **引擎识别与 A/B 双路由**：通过 19 种引擎指纹（Siglus / YU-RIS / Artemis / CatSystem2 / AdvHD / SystemNNN / BGI / CMVS / Unity 等）自动选择运行方式；`detectDeep()` 支持有限深度下钻。
-- **一键日文化**：自动注入 `LC_ALL=ja_JP.UTF-8` 区域环境与日文字体配置，解决日文游戏乱码（字体文件不随应用捆绑）。
+- **引擎识别与 A/B 双路由**：通过 18 种引擎指纹（Siglus / YU-RIS / Artemis / CatSystem2 / AdvHD / SystemNNN / BGI / CMVS / Unity 等）+ UNKNOWN 兜底自动选择运行方式；`detectDeep()` 支持有限深度下钻。
+- **一键日文化**：自动注入 `LC_ALL=ja_JP.UTF-8` 区域环境与日文字体配置，解决日文游戏乱码（不为日文注入额外分发字体；APK 内仅含引擎自带字体）。
 - **游戏内视频播放**：自动启用 DirectShow / Windows Media 解码，老游戏开场动画与过场视频可正常播放。
 - **存档重定向**：存档统一重定向到 S: 盘与 Shell Folder，便携存档自动「先搬后链」，支持导出与恢复。
 - **诊断向导与日志**：GPU、日文显示、视频解码、位宽、音频、加密逐项检查；日志自动提取要害行。
@@ -141,19 +141,19 @@ javac -Xlint:all -cp /tmp/stubs-out:/tmp/check -d /tmp/hot \
 1. 安装 APK 后打开应用，进入游戏库封面墙；设置从报头右侧的设置按钮进入（容器与运行环境管理在「设置 → 开发者 → 高级设置」）。
 2. 点「导入游戏」选择存放游戏的文件夹（启动 exe 须在所选文件夹顶层）。
 3. 向导自动检测引擎、创建容器、复制文件并注入日文环境。
-4. 回到游戏库，点封面墙中的游戏卡片即可启动。
-5. 长按卡片可查看详情、诊断、导出存档或切换运行方式。
+4. 回到游戏库，点封面墙中的游戏卡片进入详情页（启动、诊断、导出存档、切换运行方式都在详情页）。
+5. 长按卡片进入多选，可批量归类品类/标签。
 
 ### 常见问题
 
 **Q：构建报错找不到 `rootfs.tzst` / `wincomponents` 等 Wine 侧运行时？**
 A：Wine 侧运行时不入库。按上文「克隆并补齐运行时资源」一节对缺失路径执行 `git restore --source=upstream/main --worktree -- <路径>`（box64 `.tzst` 与 `jniLibs` 的 5 个 `.so` 已随仓库分发，无需补齐）。
 
-**Q：`./gradlew` 下载 gradle-9.8.2-bin.zip 失败（PKIX 报错）？**
+**Q：`./gradlew` 下载 gradle-9.9.1-bin.zip 失败（PKIX 报错）？**
 A：代理/TLS 拦截导致。先检查 `~/.gradle/wrapper/dists/` 是否有完整版本，有则直接调用其二进制加 `--offline`；详见上文与 [`ci/pre-push`](ci/pre-push)。
 
 **Q：支持哪些引擎？**
-A：当前识别 19 种引擎指纹，包括 SiglusEngine、YU-RIS、Artemis、CatSystem2、AdvHD、SystemNNN、BGI、CMVS、Unity 等；识别逻辑见 [`app/src/main/java/com/winlator/galgame/`](app/src/main/java/com/winlator/galgame/)。
+A：当前识别 18 种引擎指纹 + UNKNOWN 兜底，包括 SiglusEngine、YU-RIS、Artemis、CatSystem2、AdvHD、SystemNNN、BGI、CMVS、Unity 等；识别逻辑见 [`app/src/main/java/com/winlator/galgame/`](app/src/main/java/com/winlator/galgame/)。
 
 **Q：检测到加密怎么办？**
 A：应用仅作提示，不做破解。请自备已合法获得的、可直接运行的游戏文件。
@@ -164,6 +164,8 @@ A：本项目为源码分发，Release 仅附源码 SBOM（CycloneDX）与 SHA25
 ### 文档与治理
 
 - [原生引擎内嵌方案](docs/native-engine-integration.md)
+- [引擎兼容性与排障](docs/engine-compatibility.md)
+- [2026-11-28 代码审查与安全审计](docs/gameshell-review-2026-11-28.md)
 - [组件版本登记表](docs/component-versions.md)
 - [真机验证报告](docs/real-device-verification.md)
 - [发布 / 回滚规范](docs/release-governance.md)
@@ -187,7 +189,7 @@ A：本项目为源码分发，Release 仅附源码 SBOM（CycloneDX）与 SHA25
 
 ### Introduction
 
-**GameShell** is a standalone Android player for Windows games that embeds [Winlator](https://github.com/brunodev85/winlator-app) (LGPL-2.1) as its Windows-emulation source component — with modifications marked, same pattern as the bundled Kirikiroid2 / Ren'Py engines (see [`NOTICE`](NOTICE)). It also embeds Ren'Py and Kirikiri2 native runtimes inside the APK. After you pick a game folder, GameShell auto-detects the engine (19 engine fingerprints) and routes the game to the embedded native engine, an optional external native player, or the Winlator emulation layer — no manual Wine container configuration needed.
+**GameShell** is a standalone Android player for Windows games that embeds [Winlator](https://github.com/brunodev85/winlator-app) (LGPL-2.1) as its Windows-emulation source component — with modifications marked, same pattern as the bundled Kirikiroid2 / Ren'Py engines (see [`NOTICE`](NOTICE)). It also embeds Ren'Py and Kirikiri2 native runtimes inside the APK. After you pick a game folder, GameShell auto-detects the engine (18 engine fingerprints plus an UNKNOWN fallback) and routes the game to the embedded native engine, an optional external native player, or the Winlator emulation layer — no manual Wine container configuration needed.
 
 > Governance: [ReSerendipity/.github/governance](https://github.com/ReSerendipity/.github/tree/main/governance)
 
@@ -195,8 +197,8 @@ A：本项目为源码分发，Release 仅附源码 SBOM（CycloneDX）与 SHA25
 
 - **Import and play**: Pick a game folder; GameShell creates an isolated container, copies files, and injects the runtime. Tap the cover art to launch.
 - **Embedded native engines**: Ren'Py 8.5.3 (`librenpython.so`, Python 3.12.8) and Kirikiri2 / Kirikiroid2 (`libgame.so`) are bundled; matching games run in-process without Wine.
-- **Engine detection and A/B routing**: 19 engine fingerprints (Siglus / YU-RIS / Artemis / CatSystem2 / AdvHD / SystemNNN / BGI / CMVS / Unity …); `detectDeep()` supports bounded deep scanning.
-- **One-tap Japanese locale**: Auto-injects `ja_JP.UTF-8` and configures Japanese fonts to fix mojibake (fonts are not bundled).
+- **Engine detection and A/B routing**: 18 engine fingerprints (Siglus / YU-RIS / Artemis / CatSystem2 / AdvHD / SystemNNN / BGI / CMVS / Unity …) plus an UNKNOWN fallback; `detectDeep()` supports bounded deep scanning.
+- **One-tap Japanese locale**: Auto-injects `ja_JP.UTF-8` and configures Japanese fonts to fix mojibake (no extra fonts are bundled; only fonts shipped with the embedded engines are present).
 - **In-game video**: Auto-enables DirectShow / Windows Media decoding for intros and cutscenes.
 - **Save redirection**: Saves are redirected to drive S: and Shell Folder; portable saves are relocated and symlinked; export/restore supported.
 - **Diagnostics wizard and logs**: Step-by-step checks for GPU, Japanese display, video decode, bit width, audio, and encryption; logs auto-extract relevant lines.
@@ -304,11 +306,11 @@ javac -Xlint:all -cp /tmp/stubs-out:/tmp/check -d /tmp/hot \
 **Q: Build fails with missing `rootfs.tzst` / `wincomponents`?**
 A: The Wine-side runtime is not tracked. Run the `git restore --source=upstream/main --worktree -- <path>` step above for the missing paths. The box64 `*.tzst` files and the five `jniLibs/*.so` files are tracked and already present in a fresh clone.
 
-**Q: `./gradlew` fails downloading gradle-9.8.2-bin.zip (PKIX error)?**
+**Q: `./gradlew` fails downloading gradle-9.9.1-bin.zip (PKIX error)?**
 A: TLS interception in a proxy/VPN environment. Check `~/.gradle/wrapper/dists/` for a complete alternative version and invoke its binary with `--offline`. See the build notes in this file and [`ci/pre-push`](ci/pre-push).
 
 **Q: Which engines are supported?**
-A: GameShell detects 19 engine fingerprints including SiglusEngine, YU-RIS, Artemis, CatSystem2, AdvHD, SystemNNN, BGI, CMVS, Unity, and more. Detection logic lives in [`app/src/main/java/com/winlator/galgame/`](app/src/main/java/com/winlator/galgame/).
+A: GameShell detects 18 engine fingerprints plus an UNKNOWN fallback, including SiglusEngine, YU-RIS, Artemis, CatSystem2, AdvHD, SystemNNN, BGI, CMVS, Unity, and more. Detection logic lives in [`app/src/main/java/com/winlator/galgame/`](app/src/main/java/com/winlator/galgame/).
 
 **Q: What about encrypted games?**
 A: The app detects encryption and warns, but does not crack. Please provide legally obtained, directly runnable game files.
@@ -319,6 +321,8 @@ A: This project distributes source only. Releases attach a CycloneDX SBOM and SH
 ### Documentation and Governance
 
 - [Native engine integration notes](docs/native-engine-integration.md)
+- [Engine compatibility and troubleshooting](docs/engine-compatibility.md)
+- [Code and security review (2026-11-28)](docs/gameshell-review-2026-11-28.md)
 - [Real-device verification report](docs/real-device-verification.md)
 - [Release / rollback governance](docs/release-governance.md)
 - [Technical debt register](docs/tech-debt-register.md)

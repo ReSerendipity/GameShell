@@ -19,7 +19,7 @@
 | box64 | 0.4.5（自建，含设备私有补丁）；`0.4.5-gstfix` 已入库但**不作构建默认** |
 | 被测包 | v11.3 release（`versionCode` 34）；取证期用同签名 debug 包（可 `run-as`） |
 
-> debug 与 release 用同一 debug keystore 签名，互相覆盖安装不丢容器数据——取证期用它
+> debug 与 release 用同一 debug keystore 签名（仅限 v11.3 基线；现行 release 为独立签名），互相覆盖安装不丢容器数据——取证期用它
 > 拿到 `run-as` 与导出的 `XServerDisplayActivity`。
 
 ## 2. 结论速览
@@ -150,7 +150,7 @@ adb shell "run-as com.winlator cat files/wine_exec.log" > wine_exec.log
 
 ### 7.2 结果
 
-样本全部取自 `D:\need load`（79 个归档）中体积最小的代表，按引擎分组。
+样本全部取自 `<本机游戏库目录>/…`（79 个归档）中体积最小的代表，按引擎分组。
 
 | 类型 | 游戏 | 结果 | 依据 |
 |---|---|---|---|
@@ -394,7 +394,7 @@ YU-RIS / SystemNNN / ADVHD / BGI 无一通过。
 - **2026-11-07 补（TD-15 机制侧两处，见 tech-debt-register）**：回放加了「1.5 s 后复查、对话框还在就补点」（单会话最多 3 次）；新增「无教学点时提示一次推荐档位」（`StartupDialogGuide`，容器之内最大档）。本机验证到的是：debug 包装机后跑通一个真实 Wine 容器游戏（`XServerDisplayActivity` 正常、无 FATAL），以及推荐档位逻辑 22/22 断言全 PASS。**对话框本身没能在本机出现**——GameShell 库只剩 1 个 UNITY 标题，KiriKiri 样本未导入（SAF 选择器里按目录名翻找失败），所以本节原有的「教学 ✓ / 回放 ✓」记录仍是 2026-10-25 的真机结论，本轮没有把它往前推。
 
 
-### 10.5 TD-16 复现与四轴 A/B（2026-07-11 记 → 2026-11-07 实测，设备 dc57ebe3）
+### 10.5 TD-16 复现与四轴 A/B（2026-10-25 记 → 2026-11-07 实测，设备 dc57ebe3）
 
 债项原文（`docs/tech-debt-register.md` TD-16）判「容器 xuser-16（1280x720）内启动流程挂起」，并给出对照实验建议「1920 容器重建复测」。本轮把对照臂做了，**结论与该假设相反**：1920x1080 同样挂起。
 
@@ -456,7 +456,7 @@ D XWindowFocus: focus 20971526 -> 3 (out 1, in 0)
 |---|---|---|
 | `galgame/GalgameLibraryIndex.java` | 改 | 新增 `loadReconciled(context, containerGameIds)` + `sourceAlive()` + `archivePruned()`：对账三条分支（降级为原生 / 移出并留档 / 补标已容器化），仅在发生变化时写盘 |
 | `GalgameHomeFragment.java` | 改 | `refresh()` 先遍历容器收集 gameId，再 `loadReconciled` 读索引，最后才建卡片 |
-| `galgame/ui/GalgameLibraryActivity.java` | 改 | 同一口径（这个页面此前各读一次索引与容器，两处各写各的视图） |
+| `galgame/ui/GalgameLibraryActivity.java` | 改（该页后于 §10.8 删除） | 同一口径（这个页面此前各读一次索引与容器，两处各写各的视图） |
 
 **真机怎么验的**：直接用 `run-as com.winlator` 注入一份「含 3 类问题」的索引（原索引已先备份），再冷启一次应用看日志与文件，最后把备份写回并复核幂等。
 

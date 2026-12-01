@@ -6,7 +6,7 @@
 > 「我的建议是先做 2……1 作为下一轮独立任务评估体积预算后再定。要立项哪个说一声」。
 > 本文记录其后立项的**任务一 / 任务二**的背景、当次核对的事实、实施细节与真机取证。
 >
-> 定位：可行动的技术说明（陌生克隆者读了能复跑），故入 `docs/`（分区约定见 `local/AGENTS.md`——本地文档，未随仓库发布）。
+> 定位：可行动的技术说明（陌生克隆者读了能复跑），故入 `docs/`（分区约定见 `local/README.internal.md`——本地文档，未随仓库发布）。
 
 ## 1. 任务定义
 
@@ -249,8 +249,8 @@ adb shell run-as com.winlator cat files/wine_exec.log   # guest 输出（Process
   容器 xuser-1..21、游戏库索引、S: 盘存档（`storage/galgame-saves/`）全部不存在；
   `/sdcard/Download` 与 `/sdcard/Games` 下的游戏源文件保留，游戏需重新导入。
 - **交接安装为 release 包**：`assembleRelease`（226,084,989 B，versionName 11.3，
-  `flags` 无 `DEBUGGABLE` 实测确认）。仓内约定 release 沿用 debug 签名、锁 arm64-v8a、
-  不捆绑正式 keystore（`app/build.gradle:41-52`）。首启 20s 内到空态库页（渲染级冒烟通过）。
+  `flags` 无 `DEBUGGABLE` 实测确认）。该包是 2026-11-05 整改前的 v11.3 基线，沿用 debug 签名；
+  **现行** release 已改为独立正式签名（`keystore.properties` 或 `GAME_SHELL_RELEASE_*`，两者缺省则产出未签名 APK，绝不回落 debug），锁 arm64-v8a、keystore 不入库。首启 20s 内到空态库页（渲染级冒烟通过）。
 - **release 的诊断面收窄**：不导出 `XServerDisplayActivity` / `GalgameImportActivity` /
   `GalgameDetailActivity`，也不可 `run-as`；后续真机取证需先换 debug 包
   （口径见 `real-device-verification.md` §5）。

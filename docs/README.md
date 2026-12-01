@@ -15,6 +15,13 @@ GameShell（Windows 游戏安卓运行器，内嵌 Winlator 源组件）的 docs
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南：本地门禁、DCO 签署、提交约定、许可证双同步约定 |
 | [release-governance.md](release-governance.md) | 发布 / 回滚规范：版本位 `app/build.gradle` versionName/versionCode、tag 驱动发布链、回滚一律前滚、校准记录（2026-10-18） |
 
+## 兼容性与审计
+
+| 文档 | 内容 |
+|---|---|
+| [engine-compatibility.md](engine-compatibility.md) | 现行引擎矩阵、兼容矩阵自检命令、目录职责与排障 |
+| [gameshell-review-2026-11-28.md](gameshell-review-2026-11-28.md) | 2026-11-28 代码审查、安全审计与验证报告（时点记录） |
+
 ## 记录与台账
 
 | 文档 | 内容 |

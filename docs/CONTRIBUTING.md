@@ -6,8 +6,7 @@
    > `AGENTS.md` 为本机维护者上下文，按 `REPOSITORY_GUIDELINES.md` §7 **不入库**，fresh clone 中不存在，无需查找。
    > 跨工具通用的 agent 契约在 `docs/agent-contract.md`（入库，随仓分发）：新会话开工前先读它，
    > 其中 DCO、禁改平台设置、勿动用户未提交改动等硬约束对本地与云端会话同等适用。
-2. 本仓按设计不含大二进制：clone 后不能直接 `./gradlew assembleDebug` 出完整 APK
-   （按 README「获取运行时资源」补齐）；CI 门禁在无 SDK / 无二进制条件下可跑。
+2. 本仓按设计只随源码分发**部分**运行时二进制（已跟踪 7 个，清单/边界见根 `README.md` §运行时资源）；其余大二进制 clone 后仍需按 README「获取运行时资源」补齐，因此不能直接 `./gradlew assembleDebug` 出完整 APK；CI 门禁在无 SDK、未补齐二进制的条件下可跑。
 
 ## 本地门禁（提交 / 推送前）
 

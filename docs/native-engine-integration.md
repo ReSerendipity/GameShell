@@ -14,7 +14,7 @@
 
 | 结论 | 依据 |
 | --- | --- |
-| **只有 Kirikiroid2 适合内嵌**（其余都有许可证硬伤） | §2 许可证矩阵 |
+| **只有 Kirikiroid2 适合内嵌**（其余都有许可证硬伤；后续已扩展 Ren'Py，见 §4.4） | §2 许可证矩阵 |
 | Kirikiroid2 的 JNI 契约是**硬编码类名** `org/tvp/kirikiri2/KR2Activity`，我们只要在自家 APK 里提供同名类即可接管 | `src/core/environ/android/AndroidUtils.cpp:38` 及全部 `JniHelper::getStaticMethodInfo(..., "org/tvp/kirikiri2/KR2Activity", ...)` |
 | 原生库名是 **`libgame.so`**（不是 libcocos2dcpp.so），另需 **`libffmpeg.so`** | `project/android/jni/Android.mk` `LOCAL_MODULE_FILENAME := libgame`；`AndroidManifest.xml` meta-data `android.app.lib_name=game`；`KR2Activity.java` static 块 `System.loadLibrary("ffmpeg")` |
 | 引擎 UI 层是 **cocos2d-x**，`KR2Activity extends Cocos2dxActivity` | `KR2Activity.java:250`、Android.mk `LOCAL_WHOLE_STATIC_LIBRARIES := ... cocos2dx_static` |
@@ -266,7 +266,7 @@ Ren'Py Android 运行时的构成（据 renpy-build 源码 + Ren'Py Android 运�
 | 层 | 组件 | 说明 |
 | --- | --- | --- |
 | 原生 | `librenpython.so`（arm64-v8a, 35MB） | **单一合并库**：内嵌 CPython 解释器 + Ren'Py 原生加速模块 + pygame_sdl2 + SDL2（全部静态链入）。**没有**独立的 librenpy.so / libSDL2.so |
-| 资源 | `assets/renpy/**` | Ren'Py 引擎 Python 字节码（`__pycache__/*.cpython-312.pyc`，CPython 3.12 与 librenpython.so 同版本，可移植）+ `common/` 主题字体 + 15 个子包 |
+| 资源 | `assets/renpy-engine/renpy/**` | Ren'Py 引擎 Python 字节码（`__pycache__/*.cpython-312.pyc`，CPython 3.12 与 librenpython.so 同版本，可移植）+ `common/` 主题字体 + 15 个子包 |
 | 资源 | `assets/game/*.rpa`, `*.rpyc` | 游戏数据（.rpyc = pickled AST，**非** CPython 字节码） |
 | Java 壳 | `org.renpy.android.PythonSDLActivity` | 继承 SDL `SDLActivity`；`mActivity` 静态引用供 pyjnius 回访 |
 
@@ -285,10 +285,10 @@ Ren'Py Android 运行时的构成（据 renpy-build 源码 + Ren'Py Android 运�
 ### 实施路径（分阶段）
 
 1. **取参考运行时**：装 SDK + RAPT，构建一棵最小 Ren'Py Android APK（arm64），`unzip` 摘出
-   `librenpython.so`（单一合并库，见 §4.4）/ `assets/renpy/**` 与 Java 壳源码。
+   `librenpython.so`（单一合并库，见 §4.4）/ `assets/renpy-engine/renpy/**` 与 Java 壳源码。
 2. **移植 Java 壳**：把 `PythonSDLActivity` 移植成我们的 `com.winlator.galgame.engine.renpy.RenPyActivity`
    （继承同一 SDL `SDLActivity`），并把 `mActivity` 指向本壳。
-3. **运行时打包策略**（体积 vs 复杂度）：把引擎字节码+资源放 APK `assets/renpy/`（或首启解压到内部目录），
+3. **运行时打包策略**（体积 vs 复杂度）：把引擎字节码+资源放 APK `assets/renpy-engine/renpy/`（或首启解压到内部目录），
    运行时 native 库进 `jniLibs/arm64-v8a/`。
 4. **接进现有架构**：实现 `RenPyEngine extends BuiltinEngine`（探测/启动/游戏定位），在
    `BuiltinEngineRegistry.resolve()` 注册 `case RENPY`。
@@ -431,7 +431,7 @@ Activity（同 `KrkrEngine` 风格），故留在门禁内。
 
 ### 4.7 游戏库路线 E2E 已通过（2026-10-05）✅ 生产路径闭环 + 两个集成 bug 实证修复
 
-用户游戏库（`D:\need load` 80 个 rar，用 UnRAR 列表全量扫描）中 **无任何 Ren'Py 游戏**
+用户游戏库（`<本机游戏库目录>/…` 80 个 rar，用 UnRAR 列表全量扫描）中 **无任何 Ren'Py 游戏**
 （零 `.rpa`/`.rpyc`/`.rpy`），但发现 ≥8 个 Kirikiri 游戏（`data.xp3` 等，可供 Kirikiroid2 路线后续用样）。
 故 E2E 用设备上已有的 `game/*.rpy` 标准布局测试游戏验证——识别、启动、渲染链路与 `.rpa` 完全同一套
 （`detect → BuiltinEngineRegistry.resolve → RenPyEngine.launch → bootstrap`），差异仅在引擎内部资源加载（Ren'Py 本体行为，与集成层无关）。
@@ -523,11 +523,11 @@ Activity（同 `KrkrEngine` 风格），故留在门禁内。
 
 - 立绘特征色扫描（确认合成的 `heroine.png` 精确渲染）：`school_uniform(44,56,106)` 81306px bbox x[950-1830] y[466-1036]、`face_skin(255,226,205)` 44603px bbox x[1142-1638] y[2-446]、`shirt(238,242,250)` 10452px bbox x[608-1760] y[466-1226]——与 §4.7 图片子系统验证的素材像素特征完全吻合。
 - 全程 logcat 无 `FATAL EXCEPTION` / `SIGSEGV` / `UnsatisfiedLinkError`。
-- 证据截图已复制至 `C:/Users/Doro/Desktop/GameShell验证截图/renpy_live_full_screen.png`。
+- 证据截图已复制至 `<用户目录>/Desktop/GameShell验证截图/renpy_live_full_screen.png`。
 
 → **结论**：Ren'Py 内置引擎在真机完整渲染出「渐变背景 + 立绘 + 对话框」游戏画面，非黑屏、非程序错误、非占位灰；集成链路（检测/解包/启动/图片子系统/透明合成）全部实证通过。`exported` 已收回 `false` 并重建重装（§4.5.1 路线 A 收尾）。
 
-> 诚实说明：用于验证的 `tools/renpy-testgame/` 是**本项目自造的最小合成测试游戏**（结构合法：真实 `.rpy`→`.rpyc` 编译、真实 Ren'Py 引擎加载、手写 PNG 立绘），并非某款商业发行的 Ren'Py 游戏。用户游戏库 `D:\need load` 的 80 个 rar 扫描结果为 **0 个 Ren'Py 游戏**（全 YU-RIS/Siglus/Kirikiri 等）。合成游戏已充分验证集成链路；真实商业游戏验证见下节。
+> 诚实说明：用于验证的 `tools/renpy-testgame/` 是**本项目自造的最小合成测试游戏**（结构合法：真实 `.rpy`→`.rpyc` 编译、真实 Ren'Py 引擎加载、手写 PNG 立绘），并非某款商业发行的 Ren'Py 游戏。用户游戏库 `<本机游戏库目录>/…` 的 80 个 rar 扫描结果为 **0 个 Ren'Py 游戏**（全 YU-RIS/Siglus/Kirikiri 等）。合成游戏已充分验证集成链路；真实商业游戏验证见下节。
 
 #### 真实商业 Ren'Py 游戏 E2E 验证已完成（2026-10-05 续，《候鸟》）✅ 合成游戏的"非商业样本"缺口已补上
 
@@ -540,7 +540,7 @@ Activity（同 `KrkrEngine` 风格），故留在门禁内。
 3. `mCurrentFocus=com.winlator/com.winlator.renpy.RenPyActivity` 前台；28s 内完成 1.2GB `.rpa` 加载 + 字节码装载 + 主菜单渲染。
 4. `input tap` 交互两步：点「开始」→ 进入剧情；再点 → 推进对话。
 
-客观证据（三张截图，`C:/Users/Doro/Desktop/GameShell验证截图/houniao_live_*.png`）：
+客观证据（三张截图，`<用户目录>/Desktop/GameShell验证截图/houniao_live_*.png`）：
 
 | 步骤 | 画面内容 | 像素客观分析 |
 | --- | --- | --- |

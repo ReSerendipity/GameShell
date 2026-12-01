@@ -10,8 +10,7 @@ GameShell — NOTICE
 - 内嵌组件：winlator-app (https://github.com/brunodev85/winlator-app)，作者 BrunoDev85，
   许可证 LGPL-2.1 —— 以**源码组件**形式内嵌于本仓库 app/ 目录，声明方式同 §5/§8
   的 Kirikiroid2 / Ren'Py；对本组件的修改在 ci/zero-mod-exceptions.md 逐条登记
-  （LGPL-2.1 §2 修改标注）。组件运行时二进制（.tzst / .so）按 README 从组件官方
-  仓库取回，不随本源码仓分发。
+  （LGPL-2.1 §2 修改标注）。组件运行时二进制按 README 处理：本源码仓只含已跟踪的 7 个必需二进制，其余 `.tzst` / `.so` 从组件官方仓库取回、不随本源码仓分发。
 - 本外壳以 LGPL-2.1 发布，且公开源码：
   https://github.com/ReSerendipity/GameShell
 
@@ -24,7 +23,7 @@ GameShell — NOTICE
 -------------------------------
 位于新包 com.winlator.galgame 与 com.winlator.galgame.ui，以及新增资源：
   assets/engine_presets.json、assets/galgame_fonts.json、
-  res/values/galgame_strings.xml、res/layout/activity_galgame_library.xml
+  res/values/galgame_strings.xml
 上述新增部分同样以 LGPL-2.1 发布。
 
 设计铁律（Plan §VIII.4 / A8）：不修改 Winlator 组件以下文件，保持组件差异面

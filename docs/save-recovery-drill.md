@@ -10,7 +10,7 @@
 | 改动 | 位置 |
 |---|---|
 | 自动备份调用点：`autoBackupAsync(gameId)` | `app/src/main/java/com/winlator/galgame/GalgameSaveManager.java` |
-| 调用点接线：两处游戏启动成功后各一行 | `com/winlator/galgame/ui/GalgameLibraryActivity.java`（launchGame）、`com/winlator/GalgameDetailActivity.java`（launch） |
+| 调用点接线：启动成功后一处 | `com/winlator/GalgameDetailActivity.java`（launch，`autoBackupAsync`）；原 `GalgameLibraryActivity` 已随页面合并删除，不再作为调用点 |
 | 自动快照标记 `.autobackup` + 滚动清理（每游戏保留最新 5 份，只清带标记目录，手动导出永不清理） | 同上 GalgameSaveManager |
 | JVM 测试缝隙：包内可见构造器注入 S: 盘根 | 同上 GalgameSaveManager |
 

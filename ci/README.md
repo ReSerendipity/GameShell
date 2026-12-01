@@ -2,8 +2,7 @@
 
 ## `stubs/`
 给 CI 用的「离线类型门禁」桩代码：`com.winlator.galgame` 包与热点入口清单（见下文）
-引用了 Android SDK / androidx / Winlator 组件的 `com.winlator.*` 部分 API，而本仓库按设计
-**不含大二进制**、CI 也不装 Android SDK。因此用一组最小签名桩顶替这些外部符号，让
+引用了 Android SDK / androidx / Winlator 组件的 `com.winlator.*` 部分 API，而本仓库只随源码分发**部分**运行时二进制（已跟踪 7 个）、CI 也不装 Android SDK，未补齐的二进制符号即由这些最小签名桩顶替，让
 `javac -Xlint:all` 能在秒级内抓出真正的编译错误（签名不符、不可达 catch、缺 import 等）。
 
 > 这些桩**只在 CI 里编译**，位于 `app/src/main/java` 之外，Gradle 不会把它们打进 APK，

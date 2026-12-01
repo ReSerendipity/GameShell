@@ -144,7 +144,7 @@
 
 ```bash
 export MSYS_NO_PATHCONV=1
-cd /c/Users/Doro/APP/repository/GameShell   # 本机克隆位
+cd <仓库根>   # 本机克隆位
 # 1) 安装
 adb -s dc57ebe3 install -r app/build/outputs/apk/debug/app-debug.apk
 
@@ -157,9 +157,9 @@ adb -s dc57ebe3 logcat -d | grep -E "GameLauncher|GameShell: import"
 
 # 3) 取证 + 客观像素分析（模型不"看"图，用统计替代主观描述）
 adb -s dc57ebe3 shell screencap -p /sdcard/ui.png
-adb -s dc57ebe3 pull /sdcard/ui.png C:/Users/Doro/Desktop/GameShell验证截图/
+adb -s dc57ebe3 pull /sdcard/ui.png <用户目录>/Desktop/GameShell验证截图/
 # 注：analyze_png.py 位于 .workbuddy/verify/（本地不入库目录）
-python .workbuddy/verify/analyze_png.py C:/Users/Doro/Desktop/GameShell验证截图/ui.png
+python .workbuddy/verify/analyze_png.py <用户目录>/Desktop/GameShell验证截图/ui.png
 ```
 
 验收判据：

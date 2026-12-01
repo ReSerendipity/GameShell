@@ -1,7 +1,7 @@
 # 文档索引（docs/INDEX）
 
-> 最后核对：2026-11-10　｜　维护：文档整理工单 WO-DOC-B01
-> 本文件是 GameShell `docs/` 全量 tracked Markdown 的机器可读索引（16 篇），并登记 `docs/` 之外的同体系文档（仓根、`ci/`、`_archive/`、`local/`、`app/`、`.workbuddy/`）。
+> 最后核对：2026-11-28　｜　维护：文档整理工单 WO-DOC-B01
+> 本文件是 GameShell `docs/` 全量 Markdown 的机器可读索引（已跟踪 18 篇 + 2 篇未跟踪待入库，合计 20 篇），并登记 `docs/` 之外的同体系文档（仓根、`ci/`、`_archive/`、`local/`、`app/`、`.workbuddy/`）。
 > [`README.md`](README.md) 是面向读者的人工导航（治理 / 台账 / 时间线三组表）；两者冲突时以本文件为准。
 > 治理规范上游：[ReSerendipity/.github/governance](https://github.com/ReSerendipity/.github/tree/main/governance)。
 
@@ -22,7 +22,7 @@
 | [`README.md`](../README.md) | 项目总入口：能力、截图、构建与安装、组件版本、已知限制 | 现行 | 2026-11-10 |
 | [`ARCHITECTURE.md`](../ARCHITECTURE.md) | 架构说明：应用壳 / 内嵌引擎 / JNI 边界 | 现行 | 2026-11-10 |
 | [`CHANGELOG.md`](../CHANGELOG.md) | 版本变更记录（Keep a Changelog 体例） | 现行 | 2026-11-10 |
-| [`AGENTS.md`](../AGENTS.md) | 编码代理契约（仓根入口版） | 现行 | 2026-11-10 |
+| [`AGENTS.md`](../AGENTS.md) | 编码代理契约（仓根入口版） | 本地（不入库） | 2026-11-10 |
 | [`SECURITY.md`](../SECURITY.md) | 安全策略与漏洞披露 | 现行 | 2026-11-10 |
 | [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) | 行为准则 | 现行 | 2026-11-10 |
 
@@ -44,6 +44,13 @@
 | [`tech-debt-register.md`](tech-debt-register.md) | 技术债登记表（TD-01~25）：编号 / 登记日 / 偿还计划 / 状态 | 现行 | 2026-11-10 |
 | [`component-versions.md`](component-versions.md) | 内嵌组件版本登记：Ren'Py / Kirikiroid2 / Winlator 的仓内版本 vs 上游、核查节奏 | 现行 | 2026-11-10 |
 | [`UPSTREAM-PR-CHECKLIST.md`](UPSTREAM-PR-CHECKLIST.md) | 上游回馈清单：滞留 fork 的通用修复向 `winlator-app` 提 PR 的逐项销账表 | 现行 | 2026-11-10 |
+
+### 兼容性与审计
+
+| 文档 | 用途 | 状态 | 核对日期 |
+|---|---|---|---|
+| [`engine-compatibility.md`](engine-compatibility.md) | 现行引擎矩阵、兼容矩阵自检、目录职责与排障 | 现行 | 2026-11-28 |
+| [`gameshell-review-2026-11-28.md`](gameshell-review-2026-11-28.md) | 代码审查、安全审计、矩阵实现与验证报告 | 历史 | 2026-11-28 |
 
 ## 四、docs/ 计划与落地记录（按时间线）
 
