@@ -29,7 +29,7 @@ jobs:
       # tag 与版本位绑定：格式正则只保证形状，不保证 Release 名对得上源码声明的版本。
       # 历史实例：v11.5.1 落在 versionName 仍为 11.5 的提交上，发布链当时全绿。
       - name: Check out the tagged commit
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Validate versionName matches tag
         env:
           RELEASE_TAG: ${{ github.ref_name }}
@@ -76,7 +76,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         # v2.9 评估整改（供应链报告 P1-2）：随 Release 附源码 SBOM（CycloneDX），
         # 消解"无 SBOM 暗箱制品"。CI 检出的是干净的跟踪文件树（不含本机忽略目录），
         # 排除 .git 后扫源码成分，成分与 NOTICE §3/§8 台账互为机读/人读两份。
