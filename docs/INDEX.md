@@ -1,7 +1,7 @@
 # 文档索引（docs/INDEX）
 
-> 最后核对：2026-11-28　｜　维护：文档整理工单 WO-DOC-B01
-> 本文件是 GameShell `docs/` 全量 Markdown 的机器可读索引（已跟踪 18 篇 + 2 篇未跟踪待入库，合计 20 篇），并登记 `docs/` 之外的同体系文档（仓根、`ci/`、`_archive/`、`local/`、`app/`、`.workbuddy/`）。
+> 最后核对：2026-12-05　｜　维护：文档整理工单 WO-DOC-B01
+> 本文件是 GameShell `docs/` 全量 Markdown 的机器可读索引（已跟踪 20 篇：顶层 19 篇 + `icon/` 1 篇；无未跟踪 docs Markdown，按 `git ls-files` 实测），并登记 `docs/` 之外的同体系文档（仓根、`ci/`、`_archive/`、`local/`、`app/`、`.workbuddy/`）。
 > [`README.md`](README.md) 是面向读者的人工导航（治理 / 台账 / 时间线三组表）；两者冲突时以本文件为准。
 > 治理规范上游：[ReSerendipity/.github/governance](https://github.com/ReSerendipity/.github/tree/main/governance)。
 
@@ -80,7 +80,8 @@
 | [`ci/README.md`](../ci/README.md) | CI 内部约定（本地门禁与远端 workflow 对照） | 现行 | 2026-11-10 |
 | [`ci/zero-mod-exceptions.md`](../ci/zero-mod-exceptions.md) | 上游组件零改例外与冲突面清单 | 现行 | 2026-11-10 |
 | [`_archive/`](../_archive/) | 项目级归档 3 篇（`INDEX.md` + `执行记录/2026-11/` 两份材料） | 历史 | 2026-11-10 |
-| `local/`（3 篇） | `README.internal.md`、`agents/GOTCHAS.md`、`agents/REVISION_LOG.md`：**仅本地保留、不入库** | 本地 | 2026-11-10 |
+| `local/README.internal.md` | 内部维护说明，仅本地保留、不入库 | 本地（未跟踪） | 2026-12-05 |
+| `local/agents/GOTCHAS.md`、`local/agents/REVISION_LOG.md` | 两份自进化台账，已按 ADR-0019 纳入版本控制 | 现行（已跟踪） | 2026-12-05 |
 | `app/src/main/cpp/libadrenotools/`（6 篇） | 内嵌上游组件自带 README（非本仓撰写，随上游版本更新，**不修改**） | 现行 | 2026-11-10 |
 | `.workbuddy/memory/`（14 篇） | 本地 AI 工作记忆（2026-09-22 ~ 2026-10-05 日档 + `MEMORY.md` / `learning-projects.md`），**未随仓库分发** | 本地 | 2026-11-10 |
 
