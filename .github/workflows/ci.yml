@@ -18,6 +18,9 @@ on:
   # publish / sbom 两个 needs: ci 的作业永不运行（tag 推送从未跑过：主机 release 运行数 0）。
   workflow_call: {}
 
+permissions:
+  contents: read
+
 jobs:
   rebase-guard:
     runs-on: ubuntu-latest
