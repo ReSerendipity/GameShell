@@ -89,6 +89,31 @@ public class GalgameSettingsActivity extends AppCompatActivity {
         capture.setOnCheckedChangeListener((b, checked) ->
                 prefs.edit().putBoolean("capture_pointer_on_external_mouse", checked).apply());
 
+        // 鼠标加速（上游 e0df001）：默认关闭，开启后按移动速度乘 amount；键名与
+        // XServerDisplayActivity → TouchpadView.setMouseAcceleration* 保持一致
+        SwitchCompat mouseAcceleration = findViewById(R.id.SWMouseAcceleration);
+        SeekBar accelerationAmount = findViewById(R.id.SBMouseAccelerationAmount);
+        TextView accelerationAmountValue = findViewById(R.id.TVAccelerationAmount);
+        mouseAcceleration.setChecked(prefs.getBoolean("mouse_acceleration", false));
+        int accelerationProgress = Math.round((prefs.getFloat("mouse_acceleration_amount", 1.5f) - 1.0f) / 0.05f);
+        accelerationAmount.setProgress(Math.max(0, Math.min(20, accelerationProgress)));
+        accelerationAmountValue.setText(String.format(Locale.US, "%.2fx", 1.0f + accelerationAmount.getProgress() * 0.05f));
+        accelerationAmount.setEnabled(mouseAcceleration.isChecked());
+        accelerationAmountValue.setAlpha(mouseAcceleration.isChecked() ? 1f : 0.4f);
+        mouseAcceleration.setOnCheckedChangeListener((b, checked) -> {
+            prefs.edit().putBoolean("mouse_acceleration", checked).apply();
+            accelerationAmount.setEnabled(checked);
+            accelerationAmountValue.setAlpha(checked ? 1f : 0.4f);
+        });
+        accelerationAmount.setOnSeekBarChangeListener(new SimpleSeekListener() {
+            @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                accelerationAmountValue.setText(String.format(Locale.US, "%.2fx", 1.0f + progress * 0.05f));
+            }
+            @Override public void onStopTrackingTouch(SeekBar seekBar) {
+                prefs.edit().putFloat("mouse_acceleration_amount", 1.0f + seekBar.getProgress() * 0.05f).apply();
+            }
+        });
+
         findViewById(R.id.rowInputControls).setOnClickListener(v ->
                 startActivity(new Intent(this, GalgameInputControlsActivity.class)));
         findViewById(R.id.rowController).setOnClickListener(v -> {
