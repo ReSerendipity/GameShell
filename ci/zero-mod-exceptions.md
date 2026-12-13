@@ -21,7 +21,7 @@
 |---|---|---|
 | `app/src/main/java/com/winlator/container/Container.java` | `DEFAULT_WINCOMPONENTS` / `FALLBACK_WINCOMPONENTS` 两个常量串**末尾**各追加 `,vcrun2019=0`（+2 −2），既有键值与顺序未动 | **已登记例外**：内置 VC++ 2015-2022 运行库批次（653bd9e，2026-11-15），LGPL-2.1 §2 修改标注同步见 `NOTICE` §2 与 `docs/component-versions.md`；新键默认关闭、由导入向导按需启用。冲突面见下节 |
 | `app/src/main/java/com/winlator/core/LocaleHelper.java` | `supportedLocales` 追加 `"zh_CN"`（+1 −1） | **已登记例外**：简体中文界面所需，`AGENTS.md` 称 A7，源自 b2b9e3e（2026-09-24）；rebase 时该差异会重新出现在推送范围里，属预期 |
-| `app/src/main/res/values/strings.xml` | ① `app_name` Winlator → GameShell 并加一行注释；② 删除条目 `native_resolution`；③ 删除零引用条目 `about`（2026-11-02，zero-mod-allow 登记） | ① **已登记例外**：品牌化所需，源自 1bf0011（2026-09-27）；2026-11-02 仓库改名同步为 GameShell（b78ce0a8），仍仅动 `app_name` 一行；② **rebase 阻断项，见下节**；③ About 入口已移除（21c7e46d），字符串全仓零引用 |
+| `app/src/main/res/values/strings.xml` | ① `app_name` Winlator → GameShell 并加一行注释；② 删除条目 `native_resolution`；③ 删除零引用条目 `about`（2026-11-02，zero-mod-allow 登记）；④ 2026-12-13 上游移植新增 `async_pipeline_creation`、`file_location`、`hide_mouse_cursor`、`mouse_acceleration`、`acceleration_amount` 等条目 | ① **已登记例外**：品牌化所需，源自 1bf0011（2026-09-27）；2026-11-02 仓库改名同步为 GameShell（b78ce0a8），仍仅动 `app_name` 一行；② **rebase 阻断项，见下节**；③ About 入口已移除（21c7e46d），字符串全仓零引用；④ 上游新字符串随移植批次进入（`9913143`、`2819cb5`、`e0df001`），均被 Java/布局引用 |
 | `app/src/main/java/com/winlator/core/DefaultVersion.java` | `BOX64` 常量 `"0.4.4"` → `"0.4.5"`（+1 −1） | **已登记例外**：本仓库自建 box64 的版本号，源自 ca5d411（0.4.5 build + mpshim heal shim）。上游文件，日后移植官方改动时必冲突，属预期。它同时是 `tools/prepare_box64_lib.sh` 缺省打包哪份 tzst 的**唯一真源**——改这个值等于改构建默认，需与 `assets/box64/` 下实际存在的 tzst 对齐 |
 
 ## ①-1 `Container.java` 追加 `vcrun2019=0` 的冲突面（653bd9e）
@@ -54,6 +54,12 @@
 `<string name="native_resolution">Native</string>`。这是对官方文件的改动，会被零改守卫拦下，
 所以在此预先登记为依据；恢复后用下面第三行的引用检查复验。在此之前**不动** `strings.xml`——
 本仓库现在没有引用，改动只会无谓触碰受守卫文件。
+
+**2026-12-13 移植批次结论：`34df94f` 不移植。** 该提交在上游自身即不完整：`arrays.xml` 新增
+`native_resolution` 条目、`XServerDisplayActivity` 新增 `resolveScreenInfo`，但
+`ContainerDetailFragment.getScreenSize()` 仍返回 Spinner 文本（本地化后的 "Native"），
+`ScreenInfo(String)` 以 `split("x")` + `Short.parseShort` 解析，选中该项即 `NumberFormatException`。
+若日后要此功能，须自行补齐「条目 → `native` 字面量 → `resolveScreenInfo`」链路，再按下节流程恢复字符串并登记。
 
 ## 受守卫路径之外的 upstream 文件改动（登记备查）
 
@@ -90,7 +96,7 @@
 - 不存在任何全局跳过开关。
 
 ```zero-mod-allow
-M app/src/main/res/values/strings.xml | About 入口已移除（21c7e46d），字符串全仓零引用，删除死条目 | 2026-11-02
+M app/src/main/res/values/strings.xml | 品牌化 app_name=GameShell、删 about/native_resolution 死条目、上游移植新增 async_pipeline_creation/file_location/hide_mouse_cursor/mouse_acceleration/acceleration_amount 等条目 | 2026-12-13
 M app/src/main/java/com/winlator/container/Container.java | 内置 vcrun2019 运行库：默认/回退组件串末尾各追加 vcrun2019=0（653bd9e），新键默认关闭、由导入向导按需启用 | 2026-11-15
 ```
 
