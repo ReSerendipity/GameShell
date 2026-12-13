@@ -319,7 +319,8 @@ public abstract class GeneralComponents {
                         byte[] zippedContent = ZipUtils.readFirst(source, filenameRef);
                         if (zippedContent != null) {
                             deleteSource = true;
-                            source = new File(activity.getCacheDir(), filenameRef.get());
+                            // GalgameHost 的两个实现（MainActivity / GalgameMainActivity）都是 FragmentActivity，可直接当 Context 用
+                            source = new File(((Context)activity).getCacheDir(), filenameRef.get());
                             FileUtils.write(source, zippedContent);
                         }
                     default: {
