@@ -26,7 +26,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
 
 public abstract class RootFSInstaller {
-    public static final byte LATEST_VERSION = 23; // TODO increment it on rootfs update
+    // 24 = 上游 d2e52a7（rootfs 更新，2026-12-03）。本仓 rootfs.tzst 不入库、打包前从 upstream 取回，
+    // 故版本号必须与取回的上游资产对齐，否则旧安装不会刷新系统文件。
+    public static final byte LATEST_VERSION = 24; // TODO increment it on rootfs update
     public static final byte UPDATE_WINEPREFIX_VERSION = 16; // set it if main wine version change
     public static final String FILENAME = "rootfs.tzst";
 
