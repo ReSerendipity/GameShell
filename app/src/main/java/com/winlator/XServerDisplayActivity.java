@@ -261,7 +261,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             @Override
             public void onMapWindow(Window window) {
                 if (!flags[0] && window.isRenderable() && !window.getClassName().isEmpty()) {
-                    xServerView.getRenderer().setCursorVisible(true);
+                    updateCursorVisibility();
                     preloaderDialog.closeOnUiThread();
                     flags[0] = true;
                 }
@@ -314,7 +314,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         super.onWindowFocusChanged(hasFocus);
 
         if (hasFocus) {
-            if (capturePointerOnExternalMouse) touchpadView.requestPointerCapture();
+            if (capturePointerOnExternalMouse) {
+                // Captured events are delivered to the focused view.
+                View captureView = inputControlsView.getVisibility() == View.VISIBLE ? inputControlsView : touchpadView;
+                if (captureView.requestFocus()) captureView.requestPointerCapture();
+            }
 
             if (winHandler != null && clipboardManager != null && clipboardManager.hasPrimaryClip()) {
                 ClipData primaryClip = clipboardManager.getPrimaryClip();
@@ -724,6 +728,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         capturePointerOnExternalMouse = preferences.getBoolean("capture_pointer_on_external_mouse", true);
         touchpadView = new TouchpadView(this, xServer, capturePointerOnExternalMouse);
         touchpadView.setSensitivity(globalCursorSpeed);
+        touchpadView.setMouseAcceleration(preferences.getBoolean("mouse_acceleration", false));
+        touchpadView.setMouseAccelerationAmount(preferences.getFloat("mouse_acceleration_amount", 1.5f));
         touchpadView.setMoveCursorToTouchpoint(preferences.getBoolean("move_cursor_to_touchpoint", false));
         touchpadView.setFourFingersTapCallback(() -> {
             if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
@@ -733,6 +739,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         inputControlsView = new InputControlsView(this);
         inputControlsView.setOverlayOpacity(preferences.getFloat("overlay_opacity", InputControlsView.DEFAULT_OVERLAY_OPACITY));
         inputControlsView.setTouchpadView(touchpadView);
+        if (capturePointerOnExternalMouse) {
+            inputControlsView.setOnCapturedPointerListener((view, event) ->
+                touchpadView.isEnabled() && touchpadView.onCapturedPointer(view, event));
+        }
         inputControlsView.setXServer(xServer);
         inputControlsView.setVisibility(View.GONE);
         rootView.addView(inputControlsView);
@@ -851,15 +861,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         touchpadView.setSensitivity(profile.getCursorSpeed() * globalCursorSpeed);
         touchpadView.setPointerButtonRightEnabled(false);
 
-        GLRenderer renderer = xServerView.getRenderer();
-        if (profile.isDisableMouseInput()) {
-            renderer.setCursorVisible(false);
-            touchpadView.setEnabled(false);
-        }
-        else {
-            renderer.setCursorVisible(true);
-            touchpadView.setEnabled(true);
-        }
+        touchpadView.setEnabled(!profile.isDisableMouseInput());
+        updateCursorVisibility();
 
         inputControlsView.invalidate();
     }
@@ -873,12 +876,15 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         touchpadView.setPointerButtonLeftEnabled(true);
         touchpadView.setPointerButtonRightEnabled(true);
 
-        if (!touchpadView.isEnabled()) {
-            touchpadView.setEnabled(true);
-            xServerView.getRenderer().setCursorVisible(true);
-        }
+        touchpadView.setEnabled(true);
+        updateCursorVisibility();
 
         inputControlsView.invalidate();
+    }
+
+    private void updateCursorVisibility() {
+        ControlsProfile profile = inputControlsView.getProfile();
+        xServerView.getRenderer().setCursorVisible(profile == null || profile.isCursorVisible());
     }
 
     private void extractGraphicsDriverFiles() {
@@ -971,6 +977,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         String cacheId = "";
         if (dxwrapper.equals(DXWrappers.DXVK)) {
             DXVKConfigDialog.setEnvVars(this, dxwrapperConfig[0], envVars);
+            WineD3DConfigDialog.setEnvVars(new KeyValueSet(), envVars);
             cacheId += dxwrapper+"-"+dxwrapperConfig[0].get("version", DefaultVersion.DXVK(graphicsDriver[0]));
         }
         else if (dxwrapper.equals(DXWrappers.WINED3D)) {

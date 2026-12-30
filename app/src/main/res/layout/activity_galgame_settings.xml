@@ -139,6 +139,35 @@
                     app:trackTint="#66000000" />
             </LinearLayout>
 
+            <LinearLayout style="@style/SwissRow">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/SwissRowTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mouse_acceleration" />
+                    <TextView style="@style/SwissRowMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="按指针移动速度加成，关闭即线性" />
+                </LinearLayout>
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/SWMouseAcceleration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:thumbTint="@color/swiss_ink"
+                    app:trackTint="#66000000" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/SwissRow">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/SwissRowTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/acceleration_amount" />
+                    <SeekBar
+                        android:id="@+id/SBMouseAccelerationAmount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:max="20"
+                        android:progressTint="@color/swiss_ink"
+                        android:thumbTint="@color/swiss_ink"
+                        android:progressBackgroundTint="#22000000" />
+                </LinearLayout>
+                <TextView android:id="@+id/TVAccelerationAmount" style="@style/SwissMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" />
+            </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -61,6 +61,12 @@
             android:background="@drawable/swiss_row_line"
             android:text="@string/disable_mouse_input" />
 
+        <CheckBox
+            android:id="@+id/CBHideMouseCursor"
+            style="@style/SwissCheck"
+            android:background="@drawable/swiss_row_line"
+            android:text="@string/hide_mouse_cursor" />
+
         <LinearLayout style="@style/SwissRow" android:clickable="false" android:focusable="false">
             <Button
                 style="@style/SwissButtonOutline"

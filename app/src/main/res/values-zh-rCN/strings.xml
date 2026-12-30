@@ -191,6 +191,9 @@
     <string name="copying_files">正在复制文件…</string>
     <string name="removing_files">正在移除文件…</string>
     <string name="disable_mouse_input">禁用鼠标输入</string>
+    <string name="hide_mouse_cursor">隐藏鼠标光标</string>
+    <string name="mouse_acceleration">鼠标加速</string>
+    <string name="acceleration_amount">加速度倍率</string>
     <string name="move_cursor_to_touchpoint">指针跟随触点</string>
     <string name="dpi_font_size">DPI（字体大小）</string>
     <string name="gamepad_model">手柄型号</string>

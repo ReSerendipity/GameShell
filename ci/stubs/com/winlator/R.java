@@ -105,6 +105,10 @@ public final class R {
         public static final int TVEyebrow = 87;
         public static final int LLFixPreview = 999;
         public static final int TVFixPreviewBody = 1000;
+        // 2026-12-13 上游移植（e0df001）：设置页鼠标加速开关 / 倍率滑块 / 数值
+        public static final int SWMouseAcceleration = 1001;
+        public static final int SBMouseAccelerationAmount = 1002;
+        public static final int TVAccelerationAmount = 1003;
         public static final int TVFiles = 88;
         public static final int TVImportProgress = 89;
         public static final int TVIndex = 90;
