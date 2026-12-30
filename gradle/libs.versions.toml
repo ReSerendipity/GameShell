@@ -23,7 +23,7 @@ material = "1.14.0"
 #   作为**知情敞口**保留：dependabot ignore 维持、SCA（sca.yml）周期扫描持续跟踪，
 #   AGP/compileSdk 升级批次必须同批解禁重评。
 zstdJni = "1.5.2-3"
-xz = "1.12"
+xz = "1.13"
 # v2.9 评估整改（供应链报告 P1-4）：1.20 -> 1.26.0，脱离 CVE-2021-36090（修复于 1.21）
 # 与 CVE-2024-25710/CVE-2024-26308（修复于 1.26）影响区间；使用方仅 core/ZipUtils 与
 # core/TarCompressorUtils，均为跨版本稳定 API。构建级验证受阻说明见提交信息。
