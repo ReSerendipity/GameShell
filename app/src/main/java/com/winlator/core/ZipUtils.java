@@ -74,9 +74,20 @@ public abstract class ZipUtils {
         try {
             ZipFile zipFile = new ZipFile(source);
             Enumeration<ZipArchiveEntry> entries = zipFile.getEntries();
+            String destinationPath = destination.getCanonicalPath();
             while (entries.hasMoreElements()) {
                 ZipArchiveEntry entry = entries.nextElement();
                 File file = new File(destination, entry.getName());
+                String entryPath = file.getCanonicalPath();
+                // 解压条目必须落在目标目录内（CodeQL java/zipslip）。"."/"./" 这类根条目指向目标目录自身。
+                if (entryPath.equals(destinationPath)) {
+                    if (!destination.isDirectory()) destination.mkdirs();
+                    FileUtils.chmod(destination, 0771);
+                    continue;
+                }
+                if (!entryPath.startsWith(destinationPath + File.separator)) {
+                    throw new IOException("Zip entry outside destination: " + entry.getName());
+                }
 
                 if (entry.isDirectory()) {
                     if (!file.isDirectory()) file.mkdirs();
@@ -107,8 +118,19 @@ public abstract class ZipUtils {
     public static void extract(Context context, String assetFile, File destination) {
         try (ZipInputStream zip = new ZipInputStream(context.getAssets().open(assetFile))) {
             ZipEntry entry;
+            String destinationPath = destination.getCanonicalPath();
             while ((entry = zip.getNextEntry()) != null) {
                 File file = new File(destination, entry.getName());
+                String entryPath = file.getCanonicalPath();
+                // 解压条目必须落在目标目录内（CodeQL java/zipslip）。"."/"./" 这类根条目指向目标目录自身。
+                if (entryPath.equals(destinationPath)) {
+                    if (!destination.isDirectory()) destination.mkdirs();
+                    FileUtils.chmod(destination, 0771);
+                    continue;
+                }
+                if (!entryPath.startsWith(destinationPath + File.separator)) {
+                    throw new IOException("Zip entry outside destination: " + entry.getName());
+                }
 
                 if (entry.isDirectory()) {
                     if (!file.isDirectory()) file.mkdirs();
@@ -177,7 +199,10 @@ public abstract class ZipUtils {
             while (entries.hasMoreElements()) {
                 ZipArchiveEntry entry = entries.nextElement();
                 if (!entry.isDirectory() && !entry.isUnixSymlink()) {
-                    if (outfilename != null) outfilename.set(entry.getName());
+                    // 只取文件名部分并拒绝 ".."：调用方会用这个值拼缓存目录下的落盘路径（CodeQL java/zipslip）
+                    String fileName = new File(entry.getName()).getName();
+                    if (fileName.contains("..")) continue;
+                    if (outfilename != null) outfilename.set(fileName);
                     try (InputStream inStream = zipFile.getInputStream(entry);
                          BufferedOutputStream outStream = new BufferedOutputStream(dataOutputStream, StreamUtils.BUFFER_SIZE)) {
                         if (!StreamUtils.copy(inStream, outStream)) return null;
