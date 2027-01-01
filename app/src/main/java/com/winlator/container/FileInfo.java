@@ -74,6 +74,8 @@ public class FileInfo implements Comparable<FileInfo> {
 
     public boolean renameTo(String newName) {
         newName = StringUtils.clearReservedChars(newName);
+        // 重命名只允许改同一目录下的文件名：拒绝空名、父目录引用与路径分隔符（CodeQL java/path-injection）
+        if (newName.isEmpty() || newName.contains("..") || newName.contains("/") || newName.contains("\\")) return false;
         File from = toFile();
         File to = new File(from.getParentFile(), newName);
         return !to.exists() && from.renameTo(to);

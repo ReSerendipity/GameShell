@@ -49,6 +49,10 @@ public final class GalgameNativeStore {
 
     /** 某游戏的收纳目录。 */
     public static File gameDir(Context context, String gameId) {
+        // gameId 可能来自 Intent extra：只允许作为 galgame-native/ 下的单一路径段（CodeQL java/path-injection）
+        if (gameId == null || gameId.contains("..") || gameId.contains("/") || gameId.contains("\\")) {
+            throw new IllegalArgumentException("Invalid gameId");
+        }
         return new File(root(context), gameId);
     }
 
