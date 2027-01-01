@@ -67,7 +67,7 @@ static inline void writeBMPImageFile(char* filename, int width, int height, uint
 }
 
 static inline void* drawSmoothCircle(int width, int height, const uint8_t* color) {
-    uint8_t* pixels = malloc(width * height * 4);
+    uint8_t* pixels = malloc((size_t)width * height * 4);
     float radius = MIN(width, height) * 0.5f;
     float dx, dy, distance, value;
 

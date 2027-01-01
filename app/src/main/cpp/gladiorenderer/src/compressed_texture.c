@@ -39,7 +39,7 @@ void* decompressTexImage2D(uint32_t format, int width, int height, void* imageDa
             break;
     }
 
-    void* decompressedData = malloc(width * height * 4);
+    void* decompressedData = malloc((size_t)width * height * 4);
     BCDecoder_decode(imageData, decompressedData, width, height, bcN, isNoAlphaU, threadPool);
     return decompressedData;
 }
