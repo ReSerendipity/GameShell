@@ -91,6 +91,8 @@ public class ContainerFileManagerFragment extends BaseFileManagerFragment<FileIn
         if (folderStack.isEmpty()) return;
 
         ContentDialog.prompt(getContext(), R.string.new_folder, null, (name) -> {
+            // 新建目录名只允许是单一路径段：拒绝父目录引用与路径分隔符（CodeQL java/path-injection）
+            if (name.contains("..") || name.contains("/") || name.contains("\\")) return;
             File file = new File(folderStack.peek().toFile(), name);
             if (file.isDirectory()) {
                 AppUtils.showToast(getContext(), R.string.there_already_file_with_that_name);

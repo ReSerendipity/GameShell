@@ -64,6 +64,8 @@ public class ShortcutsFragment extends BaseFileManagerFragment<Shortcut> {
         createFolderDialog.setOnCreateFolderListener((container, name) -> {
             File desktopDir = new File(container.getUserDir(), "Desktop");
             File parent = !folderStack.isEmpty() ? folderStack.peek().file : desktopDir;
+            // 新建目录名只允许是单一路径段：拒绝父目录引用与路径分隔符（CodeQL java/path-injection）
+            if (name.contains("..") || name.contains("/") || name.contains("\\")) return;
             File file = new File(parent, name);
             if (file.isDirectory()) {
                 AppUtils.showToast(getContext(), R.string.there_already_file_with_that_name);

@@ -200,6 +200,8 @@ public class ShortcutSettingsDialog extends ContentDialog {
 
     private void renameShortcut(String newName) {
         newName = StringUtils.clearReservedChars(newName);
+        // 快捷方式名只作为同目录下的文件名：拒绝空名、父目录引用与路径分隔符（CodeQL java/path-injection）
+        if (newName.isEmpty() || newName.contains("..") || newName.contains("/") || newName.contains("\\")) return;
         File parent = shortcut.file.getParentFile();
         File newFile = new File(parent, newName+".desktop");
         if (!newFile.isFile()) shortcut.file.renameTo(newFile);

@@ -11,6 +11,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.Iterator;
 
 public class Shortcut {
@@ -25,6 +26,20 @@ public class Shortcut {
 
     public Shortcut(Container container, File file) {
         this.container = container;
+        // 快捷方式文件必须落在该容器的 Desktop 目录内：shortcut_path 来自 Intent extra，
+        // 可被外部伪造指向任意路径（CodeQL java/path-injection）。规范化后再做前缀校验。
+        String desktopPath;
+        String shortcutPath;
+        try {
+            desktopPath = new File(container.getUserDir(), "Desktop").getCanonicalPath();
+            shortcutPath = file.getCanonicalPath();
+        }
+        catch (IOException e) {
+            throw new IllegalArgumentException("Invalid shortcut path", e);
+        }
+        if (!shortcutPath.startsWith(desktopPath + File.separator)) {
+            throw new IllegalArgumentException("Shortcut file is outside the desktop directory");
+        }
         this.file = file;
 
         if (file.isDirectory()) {
