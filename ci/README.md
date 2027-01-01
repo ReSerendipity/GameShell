@@ -80,13 +80,15 @@ Copy-Item ci/pre-push .git/hooks/pre-push
 - 临时产物写在 `.git/pre-push-out.<pid>`，退出时自动清理，不入库。
 
 > **兜底口径**：上述「未装钩子」与「缺 javac 而放行」两种情况下，本地不会阻断推送，同口径检查由
-> CI 兜底 —— `.github/workflows/ci.yml` 在 `push`（`galgame` / `main`）与 `pull_request` 上跑
+> CI 兜底 —— `.github/workflows/ci.yml` 在 `push` 与 `pull_request`（`main`）上跑
 > `galgame-compile` 类型门禁，差别只在发现时间（本地几秒 vs CI 数分钟）。
 
 ## 为什么不做完整 APK 构建
-本 fork 是「框架-only」：`app/src/main/assets/**/*.tzst`（wine/box64 运行时）与
-`app/src/main/jniLibs/**/*.so` 未随仓分发（体积/代理限制，且计划 §VIII 的口径是
-「发框架、用户自取资源」）。要出完整 APK，需先按根目录 README 的说明补齐这些二进制，
-再 `./gradlew assembleDebug`。CI 的 `galgame-compile` 保证**我们新增的代码**（galgame 子树
-+ 热点入口清单）始终可编译；清单之外的官方/上游文件不在门禁内，这一覆盖边界在
-`AGENTS.md`「类型门禁的覆盖边界」一节如实声明。
+本仓只随源码分发**部分**运行时二进制：已跟踪 7 个（`app/src/main/assets/box64/` 的
+2 个 `.tzst` 与 `app/src/main/jniLibs/arm64-v8a/` 的 5 个 `.so`，清单见根目录 `README.md`
+「克隆并补齐运行时资源」）；Wine 侧运行时（`app/src/main/assets/` 下的 `rootfs.tzst`、
+`rootfs_patches.tzst`、`pulseaudio.tzst`、`container_pattern.tzst` 与 `wincomponents/`）
+未随仓分发（体积/代理限制，且计划 §VIII 的口径是「发框架、用户自取资源」）。要出完整 APK，
+需先按根目录 README 的说明补齐这部分二进制，再 `./gradlew assembleDebug`。CI 的
+`galgame-compile` 保证**我们新增的代码**（galgame 子树 + 热点入口清单）始终可编译；
+清单之外的官方/上游文件不在门禁内，这一覆盖边界在 `AGENTS.md`「类型门禁的覆盖边界」一节如实声明。

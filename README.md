@@ -52,7 +52,7 @@ A standalone Android player for Windows games: import a folder, auto-detect the 
 
 > **KiriKiri 的启动对话框**：KiriKiri 每次启动会弹「窗口尺寸确认」，这是引擎/游戏侧不落盘的持久化行为（见 `docs/tech-debt-register.md` TD-15）。**请选不大于容器分辨率的一档**——容器是硬上限，超了会被算成裁切。首次手动点一次后本机会记住落点，下次同尺寸对话框自动跳过；对话框出现、且这台设备上还没有记录时，底部会提示本容器的推荐档位（由容器分辨率算出，容器之内最大档）。
 
-![仓库架构](https://gcore.jsdelivr.net/gh/ReSerendipity/GameShell@main/docs/assets/architecture-20261112.svg)
+![仓库架构](https://gcore.jsdelivr.net/gh/ReSerendipity/GameShell@main/docs/assets/readme-gameshell-architecture-20261112.svg)
 
 > **仓库架构**：依据仓库真实目录结构绘制，展示 `app/`、`ci/`、`docs/`、`tools/` 与内嵌 Winlator 组件的关系。
 
@@ -63,7 +63,7 @@ A standalone Android player for Windows games: import a folder, auto-detect the 
 | | |
 |---|---|
 | ![游戏库空态](https://gcore.jsdelivr.net/gh/ReSerendipity/GameShell@main/docs/assets/readme-galgameshell-shot-1-library.png) | ![设置](https://gcore.jsdelivr.net/gh/ReSerendipity/GameShell@main/docs/assets/readme-galgameshell-shot-2-settings.png) |
-| **游戏库**：空态封面墙，含搜索与「导入游戏」入口 | **设置**：运行环境、输入控制、诊断等入口集中处 |
+| **游戏库**：空态封面墙，含搜索与「导入游戏」入口 | **设置**：常规、输入与桌面、关于等选项集中处 |
 
 > **注**：容器与运行环境的管理入口在「设置 → 开发者 → 高级设置」；完整真机（ARM64 + Vulkan）验收记录见 [`docs/real-device-verification.md`](docs/real-device-verification.md)。
 
@@ -149,7 +149,7 @@ javac -Xlint:all -cp /tmp/stubs-out:/tmp/check -d /tmp/hot \
 **Q：构建报错找不到 `rootfs.tzst` / `wincomponents` 等 Wine 侧运行时？**
 A：Wine 侧运行时不入库。按上文「克隆并补齐运行时资源」一节对缺失路径执行 `git restore --source=upstream/main --worktree -- <路径>`（box64 `.tzst` 与 `jniLibs` 的 5 个 `.so` 已随仓库分发，无需补齐）。
 
-**Q：`./gradlew` 下载 gradle-9.9.1-bin.zip 失败（PKIX 报错）？**
+**Q：`./gradlew` 下载 gradle-9.9.4-bin.zip 失败（PKIX 报错）？**
 A：代理/TLS 拦截导致。先检查 `~/.gradle/wrapper/dists/` 是否有完整版本，有则直接调用其二进制加 `--offline`；详见上文与 [`ci/pre-push`](ci/pre-push)。
 
 **Q：支持哪些引擎？**
@@ -214,7 +214,7 @@ A：本项目为源码分发，Release 仅附源码 SBOM（CycloneDX）与 SHA25
 
 > **Import flow**: Pick folder → detect engine → create container and inject locale/fonts → appear in cover wall → tap to launch. Progress is shown step by step in a wizard dialog.
 
-![Repository architecture](https://gcore.jsdelivr.net/gh/ReSerendipity/GameShell@main/docs/assets/architecture-20261112.svg)
+![Repository architecture](https://gcore.jsdelivr.net/gh/ReSerendipity/GameShell@main/docs/assets/readme-gameshell-architecture-20261112.svg)
 
 > **Repository architecture**: Drawn from the actual directory tree, showing `app/`, `ci/`, `docs/`, `tools/`, and the embedded Winlator component.
 
@@ -225,7 +225,7 @@ The screenshots below were captured on an x86_64 emulator (API 30, SwiftShader s
 | | |
 |---|---|
 | ![Library empty state](https://gcore.jsdelivr.net/gh/ReSerendipity/GameShell@main/docs/assets/readme-galgameshell-shot-1-library.png) | ![Settings](https://gcore.jsdelivr.net/gh/ReSerendipity/GameShell@main/docs/assets/readme-galgameshell-shot-2-settings.png) |
-| **Library**: empty cover wall with search and "Import Game" entry | **Settings**: runtime, input controls, diagnostics, and other entries |
+| **Library**: empty cover wall with search and "Import Game" entry | **Settings**: General, Input & Desktop, and About entries |
 
 > **Note**: Container and runtime management are under **Settings → Developer → Advanced Settings**. Full ARM64 + Vulkan real-device verification records are in [`docs/real-device-verification.md`](docs/real-device-verification.md).
 
@@ -306,7 +306,7 @@ javac -Xlint:all -cp /tmp/stubs-out:/tmp/check -d /tmp/hot \
 **Q: Build fails with missing `rootfs.tzst` / `wincomponents`?**
 A: The Wine-side runtime is not tracked. Run the `git restore --source=upstream/main --worktree -- <path>` step above for the missing paths. The box64 `*.tzst` files and the five `jniLibs/*.so` files are tracked and already present in a fresh clone.
 
-**Q: `./gradlew` fails downloading gradle-9.9.1-bin.zip (PKIX error)?**
+**Q: `./gradlew` fails downloading gradle-9.9.4-bin.zip (PKIX error)?**
 A: TLS interception in a proxy/VPN environment. Check `~/.gradle/wrapper/dists/` for a complete alternative version and invoke its binary with `--offline`. See the build notes in this file and [`ci/pre-push`](ci/pre-push).
 
 **Q: Which engines are supported?**

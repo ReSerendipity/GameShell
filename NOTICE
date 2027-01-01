@@ -78,7 +78,9 @@ GameShell — NOTICE
 
 4. 字体政策（A1 / RK-01）
 -------------------------
-- 本外壳 **不随包分发任何字体二进制**（框架-only 原则）。
+- 本外壳**不为日文注入额外分发字体**：APK 内仅含内嵌引擎/组件自带字体（仓内已跟踪 7 个 `.ttf`：
+  `app/src/main/assets/DroidSansFallback.ttf` 与 `app/src/main/assets/renpy-engine/` 下
+  DejaVu / Quicksand / Twemoji / OpenDyslexic 共 6 个），本外壳新增层不捆绑任何字体二进制。
 - 推荐用户自行提供开源日文/中文字体，例如：
   - IPAex Gothic / IPAex Mincho（IPA Font License，可再分发）
   - Noto Sans/Serif CJK（SIL OFL 1.1）

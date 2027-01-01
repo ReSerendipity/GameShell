@@ -1,3 +1,5 @@
+> 归档日：2026-11-08｜原路径：`docs/plan-engine-equivalence-ui.md`｜已被 `docs/engine-equivalence-ui-landed.md` 取代｜正文未改，不作执行依据
+
 # GameShell — 前置简报：Winlator 容器「引擎化」+ 前端 UI 个性化
 
 > **用途**：本文件是交给新对话的「前置信息」。你（新会话的 agent）接手 GameShell 的这两项功能开发：

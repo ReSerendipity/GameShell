@@ -5,7 +5,7 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本 SemVer](https://semver.org/lang/zh-CN/)。
 分类口径：`feat → Added`、`fix → Fixed`、`refactor → Changed`（见
-[REPOSITORY_GUIDELINES.md §10.2](https://github.com/ReSerendipity/.github/blob/main/REPOSITORY_GUIDELINES.md)）。
+[REPOSITORY_GUIDELINES.md §10.2](https://github.com/ReSerendipity/.github/blob/main/governance/REPOSITORY_GUIDELINES.md)）。
 
 > 说明：本仓发布说明（Release notes）当前由 `gh release create --generate-notes` 自动生成。
 > 下条目仅回填可从 git 历史、tag / Release 与版本位溯源的客观事实，不做推测性归因。

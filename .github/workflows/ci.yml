@@ -11,9 +11,9 @@ name: GameShell CI
 
 on:
   push:
-    branches: [galgame, main]
+    branches: [main]
   pull_request:
-    branches: [galgame, main]
+    branches: [main]
   # release.yml 以 `uses:` 复用本工作流；没有 workflow_call 触发声明时复用调用无法调度，
   # publish / sbom 两个 needs: ci 的作业永不运行（tag 推送从未跑过：主机 release 运行数 0）。
   workflow_call: {}
