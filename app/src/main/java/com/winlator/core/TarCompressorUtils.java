@@ -150,9 +150,20 @@ public abstract class TarCompressorUtils {
         try (InputStream inStream = getCompressorInputStream(type, source);
              ArchiveInputStream tar = new TarArchiveInputStream(inStream)) {
             TarArchiveEntry entry;
+            String destinationPath = destination.getCanonicalPath();
             while ((entry = (TarArchiveEntry)tar.getNextEntry()) != null) {
                 if (!tar.canReadEntryData(entry)) continue;
                 File file = new File(destination, entry.getName());
+                String entryPath = file.getCanonicalPath();
+                // 解压条目必须落在目标目录内（CodeQL java/zipslip）。"."/"./" 这类根条目指向目标目录自身。
+                if (entryPath.equals(destinationPath)) {
+                    if (!destination.isDirectory()) destination.mkdirs();
+                    FileUtils.chmod(destination, 0771);
+                    continue;
+                }
+                if (!entryPath.startsWith(destinationPath + File.separator)) {
+                    throw new IOException("Tar entry outside destination: " + entry.getName());
+                }
 
                 if (onExtractFileListener != null) {
                     file = onExtractFileListener.onExtractFile(file, entry.getSize());
