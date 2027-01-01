@@ -80,6 +80,13 @@ public final class GalgameCoverProvider {
      */
     public static boolean setCustomCover(Context context, String gameId, Uri uri) {
         if (context == null || gameId == null || uri == null) return false;
+        // 只接受系统文件选择器返回的 content:// URI；规范化路径后拒绝指向应用私有 /data 的 URI
+        // （CodeQL java/android/unsafe-content-uri-resolution）
+        if (!"content".equals(uri.getScheme())) return false;
+        String path = uri.getPath();
+        if (path == null) return false;
+        java.nio.file.Path normalized = java.nio.file.FileSystems.getDefault().getPath(path).normalize();
+        if (normalized.startsWith("/data")) return false;
         File dest = new File(cacheDir(), "custom-" + gameId + ".img");
         File tmp = new File(dest.getAbsolutePath() + ".tmp");
         try (InputStream in = context.getContentResolver().openInputStream(uri);
