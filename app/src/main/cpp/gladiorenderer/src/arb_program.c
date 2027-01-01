@@ -73,13 +73,13 @@ static ARBUniform* parseARBUniform(char* string) {
         if (start) sscanf(start, "(%f, %f, %f, %f)", &uniform->value[0], &uniform->value[1], &uniform->value[2], &uniform->value[3]);
     }
     else {
-        int index;
-        if (sscanf(string, "gd_ProgramLocal0[%d]", &index) ||
-            sscanf(string, "gd_ProgramLocal1[%d]", &index)) {
+        int index = 0;
+        if (sscanf(string, "gd_ProgramLocal0[%d]", &index) == 1 ||
+            sscanf(string, "gd_ProgramLocal1[%d]", &index) == 1) {
             uniform->type = ARB_UNIFORM_TYPE_PROGRAM_LOCAL;
         }
-        else if (sscanf(string, "gd_ProgramEnv0[%d]", &index) ||
-                 sscanf(string, "gd_ProgramEnv1[%d]", &index)) {
+        else if (sscanf(string, "gd_ProgramEnv0[%d]", &index) == 1 ||
+                 sscanf(string, "gd_ProgramEnv1[%d]", &index) == 1) {
             uniform->type = ARB_UNIFORM_TYPE_PROGRAM_ENV;
         }
         uniform->index = index;
@@ -294,7 +294,7 @@ static void parseDataTypeQualifier(int type, char* line, ASMSource* asmSource, A
     }
     else return;
 
-    if (wordEnd) wordEnd = ltrim(wordEnd);
+    wordEnd = ltrim(wordEnd);
     int arraySize = wordEnd && wordEnd[0] == '[' ? extractVariableArrayIndex(line) : 0;
     char* operand = strchr(line, '=');
     if (operand && ++operand) {
