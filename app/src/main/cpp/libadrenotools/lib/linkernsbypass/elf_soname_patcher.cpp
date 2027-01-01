@@ -13,25 +13,35 @@
 #include "elf_soname_patcher.h"
 
 bool elf_soname_patch(const char *libPath, int targetFd, const char *sonamePatch) {
-    struct stat libStat{};
-    if (stat(libPath, &libStat))
+    // Open first and inspect the opened descriptor with fstat, so the file cannot
+    // be swapped between the size/mode check and the read (TOCTOU).
+    int libFd{open(libPath, O_RDONLY)};
+    if (libFd < 0)
         return false;
 
-    if (ftruncate(targetFd, libStat.st_size) == -1)
+    struct stat libStat{};
+    if (fstat(libFd, &libStat)) {
+        close(libFd);
         return false;
+    }
+
+    if (ftruncate(targetFd, libStat.st_size) == -1) {
+        close(libFd);
+        return false;
+    }
 
     // Map the memory so we can read our elf into it
     auto mappedLib{reinterpret_cast<uint8_t *>(mmap(nullptr, libStat.st_size, PROT_READ | PROT_WRITE, MAP_SHARED, targetFd, 0))};
-    if (!mappedLib)
+    if (!mappedLib) {
+        close(libFd);
         return false;
-
-    int libFd{open(libPath, O_RDONLY)};
-    if (libFd == false)
-        return false;
+    }
 
     // Read lib elf into target file
-    if (read(libFd, mappedLib, libStat.st_size) != libStat.st_size)
+    if (read(libFd, mappedLib, libStat.st_size) != libStat.st_size) {
+        close(libFd);
         return false;
+    }
 
     // No longer needed
     close(libFd);
