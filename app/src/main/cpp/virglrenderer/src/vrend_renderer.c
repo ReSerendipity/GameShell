@@ -5030,7 +5030,7 @@ static void read_transfer_data(struct iovec *iov,
    else {
       if (invert) {
          for (d = 0; d < box->depth; d++) {
-            uint32_t myoffset = offset + d * src_layer_stride;
+            uint64_t myoffset = offset + (uint64_t)d * src_layer_stride;
             for (h = bh - 1; h >= 0; h--) {
                void *ptr = data + (h * bwx) + d * (bh * bwx);
                vrend_read_from_iovec(iov, num_iovs, myoffset, ptr, bwx);
@@ -5039,7 +5039,7 @@ static void read_transfer_data(struct iovec *iov,
          }
       } else {
          for (d = 0; d < box->depth; d++) {
-            uint32_t myoffset = offset + d * src_layer_stride;
+            uint64_t myoffset = offset + (uint64_t)d * src_layer_stride;
             for (h = 0; h < bh; h++) {
                void *ptr = data + (h * bwx) + d * (bh * bwx);
                vrend_read_from_iovec(iov, num_iovs, myoffset, ptr, bwx);
@@ -5073,7 +5073,7 @@ static void write_transfer_data(struct pipe_resource *res,
       vrend_write_to_iovec(iov, num_iovs, offset, data, send_size);
    } else if (invert) {
       for (d = 0; d < box->depth; d++) {
-         uint32_t myoffset = offset + d * stride * u_minify(res->height0, level);
+         uint64_t myoffset = offset + (uint64_t)d * stride * u_minify(res->height0, level);
          for (h = bh - 1; h >= 0; h--) {
             void *ptr = data + (h * bwx) + d * (bh * bwx);
             vrend_write_to_iovec(iov, num_iovs, myoffset, ptr, bwx);
@@ -5082,7 +5082,7 @@ static void write_transfer_data(struct pipe_resource *res,
       }
    } else {
       for (d = 0; d < box->depth; d++) {
-         uint32_t myoffset = offset + d * stride * u_minify(res->height0, level);
+         uint64_t myoffset = offset + (uint64_t)d * stride * u_minify(res->height0, level);
          for (h = 0; h < bh; h++) {
             void *ptr = data + (h * bwx) + d * (bh * bwx);
             vrend_write_to_iovec(iov, num_iovs, myoffset, ptr, bwx);
@@ -5162,14 +5162,14 @@ static uint64_t vrend_transfer_size(struct vrend_resource *vres,
     * is the only one which may be incomplete, and is the only layer for
     * non 3d/2d-array formats.
     */
-   size = (d - 1) * layer_stride;
+   size = (uint64_t)(d - 1) * layer_stride;
    /* Calculate the size of the last (or only) layer, not including the last
     * block row. The last block row is the only one which may be incomplete and
     * is the only block row for non 2d/1d-array formats.
     */
-   size += (nblocksy - 1) * stride;
+   size += (uint64_t)(nblocksy - 1) * stride;
    /* Calculate the size of the the last (or only) block row. */
-   size += nblocksx * util_format_get_blocksize(pres->format);
+   size += (uint64_t)nblocksx * util_format_get_blocksize(pres->format);
 
    return size;
 }
@@ -5378,7 +5378,7 @@ static int vrend_renderer_transfer_write_iov(struct vrend_context *ctx,
       if (info->level < VR_MAX_TEXTURE_2D_LEVELS) {
          int64_t level_height = u_minify(res->base.height0, info->level);
          res->mipmap_offsets[info->level] = info->offset -
-                                            ((info->box->z * level_height + y) * stride + x * elsize);
+                                            ((info->box->z * level_height + y) * stride + (int64_t)x * elsize);
       }
 
       if (res->base.format == VIRGL_FORMAT_Z24X8_UNORM) {

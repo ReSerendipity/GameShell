@@ -176,7 +176,7 @@ util_fill_rect(ubyte * dst,
    switch (blocksize) {
    case 1:
       if(dst_stride == width_size)
-         memset(dst, uc->ub, height * width_size);
+         memset(dst, uc->ub, (size_t)height * width_size);
       else {
          for (i = 0; i < height; i++) {
             memset(dst, uc->ub, width_size);

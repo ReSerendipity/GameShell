@@ -83,7 +83,7 @@ static bool readCachedImage(TextureDecoder_Image* image, uint64_t hash, void* re
     sprintf(filename, CACHE_DIR "/%lx-%dx%d-%d.imd", hash, image->width, image->height, image->format);
 
     createDirectory(CACHE_DIR);
-    size_t size = image->width * image->height * 4;
+    size_t size = (size_t)image->width * image->height * 4;
     return fileGetContents(filename, result, &size) ? true : false;
 }
 
@@ -109,7 +109,7 @@ static void writeImageToCache(TextureDecoder* textureDecoder, TextureDecoder_Ima
 
     char filename[128] = {0};
     sprintf(filename, CACHE_DIR "/%lx-%dx%d-%d.imd", hash, image->width, image->height, image->format);
-    size_t size = image->width * image->height * 4;
+    size_t size = (size_t)image->width * image->height * 4;
 
     bool success = false;
     if (filePutContents(filename, textureDecoder->decompressedData, size)) {
