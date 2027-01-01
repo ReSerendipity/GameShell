@@ -347,8 +347,9 @@ public class ControlElement {
                 break;
         }
 
-        halfWidth *= scale;
-        halfHeight *= scale;
+        // 显式写出 float→int 窄化（等价于原复合赋值语义），避免隐式截断（CodeQL java/implicit-cast-in-compound-assignment）
+        halfWidth = (int)(halfWidth * scale);
+        halfHeight = (int)(halfHeight * scale);
         boundingBox.set(x - halfWidth, y - halfHeight, x + halfWidth, y + halfHeight);
         propertyFlags.unset(FLAG_BOUNDING_BOX_NEEDS_UPDATE);
         paths = null;
